@@ -4,12 +4,21 @@ gateway:
     - gradepage.uw.edu
   maxRequestSize: 20Mi
   requestTimeouts:
-    frontEnd: 60s
-    backEnd: 30s
+    frontEnd: 310s
+    backEnd: 300s
   rateLimit:
     tokens: 10
     tokensPerFill: 10
     fillInterval: 1s
+
+proxyServer:
+  enabled: true
+  serverSettings: |-
+    proxy_read_timeout 300s;
+    charset utf-8;
+    underscores_in_headers on;
+    port_in_redirect off;
+    client_max_body_size 4G;
 
 lifecycle:
   enabled: true
@@ -139,12 +148,12 @@ environmentVariables:
   - name: SWS_ENV
     value: PROD
   - name: SWS_TIMEOUT
-    value: "10"
+    value: "60"
 
   - name: CANVAS_ENV
     value: PROD
   - name: CANVAS_TIMEOUT
-    value: "10"
+    value: "60"
 
   - name: AUTH
     value: SAML
