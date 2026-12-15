@@ -4,8 +4,8 @@ gateway:
     - test.gradepage.uw.edu
   maxRequestSize: 20Mi
   requestTimeouts:
-    frontEnd: 60s
-    backEnd: 30s
+    frontEnd: 310s
+    backEnd: 300s
   rateLimit:
     tokens: 10
     tokensPerFill: 10
